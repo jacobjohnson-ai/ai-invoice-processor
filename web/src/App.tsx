@@ -13,7 +13,7 @@ export default function App() {
   const [selected, setSelected] = useState<Invoice | null>(null);
   const [error, setError] = useState("");
 
-  const reload = useCallback(() => listInvoices().then(setHistory).catch((e: Error) => setError(e.message)), []);
+  const reload = useCallback(() => listInvoices().then(setHistory).catch((e: Error) => setError(e.message === 'Failed to fetch' ? "Couldn't reach the demo server. Try again in a minute." : e.message)), []);
   useEffect(() => { reload(); }, [reload]);
 
   function upsert(inv: Invoice) {
